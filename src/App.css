@@ -1,0 +1,732 @@
+/* Custom Themes definitions */
+:root {
+  --font-digital: 'Courier New', Courier, monospace;
+}
+
+/* Modern Light Theme */
+.theme-modern-light {
+  --bg-app: #f3f4f6;
+  --bg-card: #ffffff;
+  --border-color: #e5e7eb;
+  --text-primary: #1f2937;
+  --text-muted: #4b5563;
+  --bg-cell-unrevealed: #e5e7eb;
+  --bg-cell-unrevealed-hover: #d1d5db;
+  --bg-cell-revealed: #f3f4f6;
+  --bg-cell-mine: #fca5a5;
+  --bg-cell-wrong-flag: #fecaca;
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --cell-border: #d1d5db;
+  --panel-bg: #f9fafb;
+  --btn-primary: #aa3bff;
+  --btn-primary-hover: #8e2bdf;
+  --color-1: #2563eb;
+  --color-2: #16a34a;
+  --color-3: #dc2626;
+  --color-4: #1e3a8a;
+  --color-5: #851414;
+  --color-6: #0891b2;
+  --color-7: #000000;
+  --color-8: #6b7280;
+}
+
+/* Modern Dark Theme */
+.theme-modern-dark {
+  --bg-app: #0f172a;
+  --bg-card: #1e293b;
+  --border-color: #334155;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --bg-cell-unrevealed: #334155;
+  --bg-cell-unrevealed-hover: #475569;
+  --bg-cell-revealed: #1e293b;
+  --bg-cell-mine: #7f1d1d;
+  --bg-cell-wrong-flag: #dc2626;
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+  --cell-border: #475569;
+  --panel-bg: #1e293b;
+  --btn-primary: #c084fc;
+  --btn-primary-hover: #a855f7;
+  --color-1: #60a5fa;
+  --color-2: #4ade80;
+  --color-3: #f87171;
+  --color-4: #93c5fd;
+  --color-5: #fca5a5;
+  --color-6: #22d3ee;
+  --color-7: #f1f5f9;
+  --color-8: #cbd5e1;
+}
+
+/* Retro Classic (Windows 95 style) */
+.theme-retro {
+  --bg-app: #4e7e7e; /* Teal desktop background */
+  --bg-card: #c0c0c0; /* Gray box */
+  --border-color: #808080;
+  --text-primary: #000000;
+  --text-muted: #808080;
+  --bg-cell-unrevealed: #c0c0c0;
+  --bg-cell-revealed: #c0c0c0;
+  --bg-cell-mine: #ff0000;
+  --bg-cell-wrong-flag: #c0c0c0;
+  --shadow-card: 4px 4px 10px rgba(0,0,0,0.5);
+  --cell-border: #808080;
+  --panel-bg: #c0c0c0;
+  --btn-primary: #c0c0c0;
+  --btn-primary-hover: #d8d8d8;
+  --color-1: #0000ff;
+  --color-2: #008000;
+  --color-3: #ff0000;
+  --color-4: #000080;
+  --color-5: #800000;
+  --color-6: #008080;
+  --color-7: #000000;
+  --color-8: #808080;
+}
+
+/* Cyberpunk Neon Theme */
+.theme-cyberpunk {
+  --bg-app: #05050a;
+  --bg-card: #0c0c1e;
+  --border-color: #ff007f;
+  --text-primary: #00ffff;
+  --text-muted: #bc00dd;
+  --bg-cell-unrevealed: #141432;
+  --bg-cell-unrevealed-hover: #1f1f4a;
+  --bg-cell-revealed: #0c0c1e;
+  --bg-cell-mine: #990000;
+  --bg-cell-wrong-flag: #ff0055;
+  --shadow-card: 0 0 15px rgba(255, 0, 127, 0.4), 0 0 5px rgba(0, 255, 255, 0.2);
+  --cell-border: #2e2e6b;
+  --panel-bg: #090914;
+  --btn-primary: #ff007f;
+  --btn-primary-hover: #ff3399;
+  --color-1: #00ffff;
+  --color-2: #39ff14;
+  --color-3: #ff007f;
+  --color-4: #ffea00;
+  --color-5: #ff00ff;
+  --color-6: #4d4dff;
+  --color-7: #ffffff;
+  --color-8: #8c8c8c;
+}
+
+/* Main Container Styles */
+.minesweeper-app {
+  min-height: 100vh;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+.retro-body {
+  image-rendering: pixelated;
+}
+
+/* Typography */
+.minesweeper-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--btn-primary), var(--color-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.theme-retro .minesweeper-title {
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: unset;
+  color: #000080;
+  font-family: "MS Sans Serif", "Courier New", sans-serif;
+  font-weight: bold;
+}
+.theme-cyberpunk .minesweeper-title {
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: unset;
+  color: #00ffff;
+  text-shadow: 0 0 8px #00ffff, 0 0 15px #ff007f;
+}
+
+.minesweeper-subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* Card */
+.minesweeper-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: all 0.3s;
+}
+
+.theme-retro .minesweeper-card {
+  border: 3px solid;
+  border-color: #fff #808080 #808080 #fff;
+  border-radius: 0;
+  padding: 6px;
+  gap: 6px;
+}
+
+.theme-cyberpunk .minesweeper-card {
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+}
+
+/* Toolbar & Settings */
+.settings-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  max-width: 600px;
+}
+
+.settings-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-select, .difficulty-btn, .action-btn {
+  background-color: var(--bg-cell-unrevealed);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.theme-select:hover, .difficulty-btn:hover, .action-btn:hover {
+  background-color: var(--bg-cell-unrevealed-hover);
+}
+
+.theme-retro .theme-select, 
+.theme-retro .difficulty-btn, 
+.theme-retro .action-btn {
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  border-radius: 0;
+  background-color: #c0c0c0;
+  font-family: inherit;
+}
+
+.theme-retro .theme-select:active, 
+.theme-retro .difficulty-btn:active, 
+.theme-retro .action-btn:active,
+.theme-retro .difficulty-btn.active {
+  border-color: #808080 #fff #fff #808080;
+  background-color: #d8d8d8;
+}
+
+.theme-cyberpunk .theme-select, 
+.theme-cyberpunk .difficulty-btn, 
+.theme-cyberpunk .action-btn {
+  border: 1px solid #ff007f;
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.theme-cyberpunk .difficulty-btn.active {
+  background-color: #ff007f;
+  color: #fff;
+  box-shadow: 0 0 10px #ff007f;
+}
+
+.difficulty-btn.active {
+  background-color: var(--btn-primary);
+  color: white;
+  border-color: var(--btn-primary);
+}
+
+.difficulty-btn.active:hover {
+  background-color: var(--btn-primary-hover);
+}
+
+/* Custom Settings Form */
+.custom-settings {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--panel-bg);
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-color);
+}
+.theme-retro .custom-settings {
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  border-radius: 0;
+  gap: 6px;
+  padding: 6px;
+}
+.theme-cyberpunk .custom-settings {
+  border: 1px dashed #00ffff;
+  border-radius: 0;
+}
+
+.custom-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.custom-input-group label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.custom-input-group input {
+  width: 5rem;
+  padding: 0.375rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  text-align: center;
+}
+.theme-retro .custom-input-group input {
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  border-radius: 0;
+}
+.theme-cyberpunk .custom-input-group input {
+  border: 1px solid #00ffff;
+  border-radius: 0;
+}
+
+/* LCD Header Panel */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--panel-bg);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-color);
+  user-select: none;
+}
+
+.theme-retro .game-header {
+  border: 3px solid;
+  border-color: #808080 #fff #fff #808080;
+  border-radius: 0;
+  padding: 4px 8px;
+}
+
+.theme-cyberpunk .game-header {
+  border: 1px solid #ff007f;
+  border-radius: 0;
+}
+
+.lcd-display {
+  background-color: #000000;
+  color: #ff0000;
+  font-family: var(--font-digital);
+  font-size: 1.75rem;
+  font-weight: bold;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  min-width: 3.5rem;
+  text-align: right;
+  letter-spacing: 2px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+  border: 1px solid #333;
+}
+
+.theme-retro .lcd-display {
+  color: #ff0000;
+  background-color: #000;
+  border: 1px solid #808080;
+  border-radius: 0;
+  font-size: 2rem;
+  padding: 1px 4px;
+}
+
+.theme-cyberpunk .lcd-display {
+  color: #00ffff;
+  text-shadow: 0 0 5px #00ffff;
+  background-color: #050515;
+  border: 1px solid #00ffff;
+  border-radius: 0;
+}
+
+/* Smiley face button */
+.smiley-button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-cell-unrevealed);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.2s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.smiley-button:hover {
+  background-color: var(--bg-cell-unrevealed-hover);
+  transform: scale(1.05);
+}
+
+.smiley-button:active {
+  transform: scale(0.95);
+}
+
+.theme-retro .smiley-button {
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  border-radius: 0;
+  background-color: #c0c0c0;
+  width: 2.5rem;
+  height: 2.5rem;
+  box-shadow: none;
+}
+.theme-retro .smiley-button:active {
+  border-color: #808080 #fff #fff #808080;
+  transform: none;
+}
+
+.theme-cyberpunk .smiley-button {
+  border: 1px solid #00ffff;
+  border-radius: 0;
+  background-color: #0c0c1e;
+  box-shadow: 0 0 5px #00ffff;
+}
+
+/* Minefield Board Container */
+.board-container {
+  overflow-x: auto;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 2px;
+}
+
+.minefield-grid {
+  display: grid;
+  gap: 1px;
+  background-color: var(--cell-border);
+  padding: 1px;
+  border-radius: 0.5rem;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.theme-retro .minefield-grid {
+  border: 3px solid;
+  border-color: #808080 #fff #fff #808080;
+  border-radius: 0;
+  background-color: #808080;
+  gap: 1px;
+  padding: 1px;
+}
+
+.theme-cyberpunk .minefield-grid {
+  border: 1px solid #ff007f;
+  box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+  border-radius: 0;
+  background-color: #2e2e6b;
+}
+
+/* Cells */
+.minefield-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  box-sizing: border-box;
+  padding: 0;
+  position: relative;
+  transition: background-color 0.1s;
+}
+
+/* Modern Unrevealed */
+.theme-modern-light .minefield-cell.unrevealed,
+.theme-modern-dark .minefield-cell.unrevealed {
+  background-color: var(--bg-cell-unrevealed);
+  border-radius: 4px;
+}
+
+.theme-modern-light .minefield-cell.unrevealed:hover,
+.theme-modern-dark .minefield-cell.unrevealed:hover {
+  background-color: var(--bg-cell-unrevealed-hover);
+}
+
+/* Modern Revealed */
+.theme-modern-light .minefield-cell.revealed,
+.theme-modern-dark .minefield-cell.revealed {
+  background-color: var(--bg-cell-revealed);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+/* Retro Unrevealed */
+.theme-retro .minefield-cell.unrevealed {
+  background-color: #c0c0c0;
+  border: 3px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+}
+
+.theme-retro .minefield-cell.unrevealed:active {
+  border-color: #808080 #808080 #808080 #808080;
+  border-width: 1px;
+  background-color: #c0c0c0;
+}
+
+/* Retro Revealed */
+.theme-retro .minefield-cell.revealed {
+  background-color: #c0c0c0;
+  border: 1px solid #808080;
+}
+
+/* Cyberpunk Unrevealed */
+.theme-cyberpunk .minefield-cell.unrevealed {
+  background-color: var(--bg-cell-unrevealed);
+  border: 1px solid #141432;
+  box-shadow: inset 0 0 3px rgba(0,255,255,0.2);
+}
+
+.theme-cyberpunk .minefield-cell.unrevealed:hover {
+  background-color: var(--bg-cell-unrevealed-hover);
+  box-shadow: inset 0 0 6px rgba(0,255,255,0.5);
+}
+
+/* Cyberpunk Revealed */
+.theme-cyberpunk .minefield-cell.revealed {
+  background-color: var(--bg-cell-revealed);
+  border: 1px solid #2e2e6b;
+}
+
+/* Text coloring based on neighbor mines */
+.num-1 { color: var(--color-1); }
+.num-2 { color: var(--color-2); }
+.num-3 { color: var(--color-3); }
+.num-4 { color: var(--color-4); }
+.num-5 { color: var(--color-5); }
+.num-6 { color: var(--color-6); }
+.num-7 { color: var(--color-7); }
+.num-8 { color: var(--color-8); }
+
+/* Mine and flag cells */
+.cell-mine {
+  background-color: var(--bg-cell-mine) !important;
+}
+
+.cell-mine-detonated {
+  background-color: #ef4444 !important;
+  animation: explode-blink 0.3s ease-out 3;
+}
+
+.cell-wrong-flag {
+  background-color: var(--bg-cell-wrong-flag) !important;
+}
+
+@keyframes explode-blink {
+  0% { filter: brightness(1.5); }
+  50% { filter: brightness(0.8); }
+  100% { filter: brightness(1); }
+}
+
+/* Flag & Bomb Icon SVGs */
+.icon-svg {
+  width: 65%;
+  height: 65%;
+}
+
+/* Scoreboard Panel */
+.scoreboard-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background-color: var(--panel-bg);
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
+}
+
+.theme-retro .scoreboard-section {
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  border-radius: 0;
+  background-color: #c0c0c0;
+}
+
+.theme-cyberpunk .scoreboard-section {
+  border: 1px dashed #00ffff;
+  border-radius: 0;
+}
+
+.scoreboard-title {
+  font-weight: bold;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.scores-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  text-align: center;
+}
+
+.score-card {
+  background-color: var(--bg-card);
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-color);
+}
+.theme-retro .score-card {
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  border-radius: 0;
+}
+.theme-cyberpunk .score-card {
+  border: 1px solid #bc00dd;
+  border-radius: 0;
+}
+
+.score-val {
+  font-family: var(--font-digital);
+  font-size: 1.125rem;
+  color: var(--color-2);
+  font-weight: bold;
+}
+.theme-cyberpunk .score-val {
+  color: #39ff14;
+}
+
+/* Mobile Controls Instruction / Help */
+.instructions {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 450px;
+  line-height: 1.4;
+}
+
+/* Particle Effects / Overlay */
+.game-status-text {
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-align: center;
+  animation: pulse 1.5s infinite;
+}
+
+.status-won {
+  color: var(--color-2);
+}
+.theme-cyberpunk .status-won {
+  color: #39ff14;
+  text-shadow: 0 0 5px #39ff14;
+}
+
+.status-lost {
+  color: var(--color-3);
+}
+.theme-cyberpunk .status-lost {
+  color: #ff007f;
+  text-shadow: 0 0 5px #ff007f;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+/* Quick help button & modal */
+.help-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  backdrop-filter: blur(4px);
+}
+
+.help-modal {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  max-width: 450px;
+  width: 100%;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.theme-retro .help-modal {
+  border: 3px solid;
+  border-color: #fff #808080 #808080 #fff;
+  border-radius: 0;
+  background-color: #c0c0c0;
+}
+
+.theme-cyberpunk .help-modal {
+  border: 2px solid #ff007f;
+  border-radius: 0;
+  box-shadow: 0 0 15px #ff007f;
+}
+
+.modal-close-btn {
+  align-self: flex-end;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+  background-color: var(--btn-primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  background-color: var(--btn-primary-hover);
+}
